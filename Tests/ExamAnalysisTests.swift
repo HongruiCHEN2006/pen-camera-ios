@@ -118,6 +118,8 @@ final class ExamAnalysisTests: XCTestCase {
         XCTAssertTrue(instructions.contains("does not establish endianness"))
         XCTAssertTrue(instructions.contains("Do not use web search, file search, retrieval"))
         XCTAssertTrue(instructions.contains("Never claim code was executed or simulator-verified"))
+        XCTAssertTrue(instructions.contains("write negation using plain ASCII NOT(...) notation"))
+        XCTAssertTrue(instructions.contains("Preserve the exact scope of the bar with parentheses"))
     }
 
     func testIntroPsychologyRequestUsesDedicatedCourseInstructionsAndSharedSchemaRules() throws {

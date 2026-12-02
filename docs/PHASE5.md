@@ -51,6 +51,11 @@ The configuration header is omitted from quick-answer and full-answer viewports 
 the complete G2 display height is available for answer text. It remains visible on
 idle, capture, OCR preview, upload-status, and settings views.
 
+The fixed G2 firmware text font does not contain the generic Unicode combining
+overline glyph. In the CS 0447 profile, the prompt and G2 display therefore
+canonicalize Boolean overbar notation to ASCII `NOT(...)`, preserving the bar's
+scope with parentheses instead of showing a missing glyph as blank space.
+
 `Images` mode sends the saved original JPEGs to OpenAI; OCR is preview-only.
 `Apple Vision` mode sends chronological OCR blocks with normalized positions and
 confidence instead of image data. Both modes OCR the exact same saved screenshots.
@@ -65,7 +70,7 @@ confidence instead of image data. Both modes OCR the exact same saved screenshot
 
 ## Physical test
 
-1. Install native build `0.25.0` and the private `Pen-Camera-G2.ehpk` build.
+1. Install native build `0.26.0` and the private `Pen-Camera-G2.ehpk` build.
 2. Open **Pen Camera** from the glasses menu. Leave it waiting for the phone relay.
 3. On iPhone, join `Nax_5cf097da7367`, keep cellular data enabled, and open the native Pen Camera app.
 4. Start the live stream, then tap **Start G2 Analysis**.

@@ -11,9 +11,10 @@ import {
   type Sys_ItemEvent,
 } from '@evenrealities/even_hub_sdk'
 import { paginate } from './paginate'
+import { normalizeLogicNotation } from './logicNotation'
 import './style.css'
 
-const APP_VERSION = '0.8.0'
+const APP_VERSION = '0.9.0'
 const RELAY_BASE = 'http://127.0.0.1:8765'
 const RELAY_URL = `${RELAY_BASE}/api/questions`
 const BODY_WIDTH = 576
@@ -164,6 +165,10 @@ function header(): string {
   return `${settings.profile_name} · ${settings.upload_mode_name} · v${APP_VERSION}`
 }
 
+function displayText(text: string): string {
+  return normalizeLogicNotation(text, settings.profile === 'cs0447')
+}
+
 function ocrLayout(frame: OCRFrame): string {
   const rows = 7
   const columns = 44
@@ -173,7 +178,7 @@ function ocrLayout(frame: OCRFrame): string {
     const row = Math.min(rows - 1, Math.max(0, Math.floor(block.y * rows)))
     const start = Math.min(columns - 1, Math.max(0, Math.floor(block.x * columns)))
     const available = columns - start
-    const text = block.text.replace(/\s+/gu, ' ').trim().slice(0, available)
+    const text = displayText(block.text).replace(/\s+/gu, ' ').trim().slice(0, available)
     for (let index = 0; index < text.length; index += 1) {
       const column = start + index
       if (grid[row][column] === ' ') grid[row][column] = text[index]
@@ -190,7 +195,7 @@ function pickerDocument(): string {
 }
 
 function brief(text: string): string {
-  const clean = text.replace(/\s+/gu, ' ').trim()
+  const clean = displayText(text).replace(/\s+/gu, ' ').trim()
   if (!clean) return '未识别题干'
   const words = clean.split(' ')
   if (words.length > 4) return `${words.slice(0, 7).join(' ')}…`
@@ -250,12 +255,12 @@ function answerDocument(): string {
 
   const answers = batchGroups().map((batch, batchIndex) => {
     const quickAnswers = batch.map((question) =>
-      `${question.question_number}. ${brief(question.question)} → ${question.answer}`,
+      `${question.question_number}. ${brief(question.question)} → ${displayText(question.answer)}`,
     ).join('\n')
 
     const fullAnswers = batch.map((question) => {
       const uncertain = question.certainty === 'uncertain' ? '（识别可能不完整）' : ''
-      return `第 ${question.question_number} 题${uncertain}\n${question.question}\n具体答案：${question.answer}`
+      return `第 ${question.question_number} 题${uncertain}\n${displayText(question.question)}\n具体答案：${displayText(question.answer)}`
     }).join('\n\n────────\n\n')
 
     return `第 ${batchIndex + 1} 批 · 答案速览\n\n${quickAnswers}\n\n第 ${batchIndex + 1} 批 · 完整题目与具体答案\n\n${fullAnswers}`

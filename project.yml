@@ -38,8 +38,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hongrui.pencamera
         PRODUCT_NAME: PenCamera
-        MARKETING_VERSION: 0.25.0
-        CURRENT_PROJECT_VERSION: 29
+        MARKETING_VERSION: 0.26.0
+        CURRENT_PROJECT_VERSION: 30
   PenCameraTests:
     type: bundle.unit-test
     platform: iOS

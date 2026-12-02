@@ -78,6 +78,8 @@ enum AnalysisProfile: String, CaseIterable, Identifiable, Sendable, Hashable {
 
     For IEEE 754, identify the requested precision and verify the sign, biased exponent, unbiased exponent, and fraction fields. Preserve every requested bit and consider special values when relevant. For digital logic and processor questions, respect active-high/active-low signals, combinational versus sequential state, dependencies, forwarding, stalls, flushes, and cycle numbering only when enough design information is visible.
 
+    For Boolean and digital-logic notation, interpret a bar drawn above a variable or expression as logical negation. In every returned question and answer, write negation using plain ASCII NOT(...) notation, such as NOT(A), NOT(A AND B), or NOT(A OR B). Preserve the exact scope of the bar with parentheses. Never output a combining overline, a macron character, LaTeX \\bar or \\overline syntax, or a bare letter followed by an unsupported overline glyph, because the Even G2 firmware font cannot display generic overlines reliably.
+
     Pay special attention to visually confusable characters including 0/O, 1/I/l, 5/S, 8/B, minus signs, hexadecimal digits, register numbers, commas, parentheses, offsets, and memory operands. A material ambiguity in any such character requires certainty="uncertain".
 
     \(sharedReadingRules)

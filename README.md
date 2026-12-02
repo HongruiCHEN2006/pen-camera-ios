@@ -12,8 +12,8 @@ This README is the primary technical handoff for future developers and coding ag
 
 | Component | Version | Source of truth |
 | --- | ---: | --- |
-| Native iOS app | `0.25.0` build `29` | [`project.yml`](project.yml) |
-| Even G2 app | `0.8.0` | [`EvenG2/app.json`](EvenG2/app.json), [`EvenG2/package.json`](EvenG2/package.json) |
+| Native iOS app | `0.26.0` build `30` | [`project.yml`](project.yml) |
+| Even G2 app | `0.9.0` | [`EvenG2/app.json`](EvenG2/app.json), [`EvenG2/package.json`](EvenG2/package.json) |
 | iOS deployment target | iOS `26.0` | [`project.yml`](project.yml) |
 | Swift | `6.0` | [`project.yml`](project.yml) |
 | Default OpenAI model | `gpt-6.1-sol` | [`App/ExamAnalysis.swift`](App/ExamAnalysis.swift) |
@@ -234,6 +234,7 @@ Key behaviors in [`EvenG2/src/main.ts`](EvenG2/src/main.ts):
 - hides the profile/mode/version header on answer viewports to maximize answer space
 - retains the header on idle, OCR preview, upload status, and picker views
 - gives active capture/upload status priority over previously stored answers
+- normalizes CS 0447 overbar/combining-mark negation to ASCII `NOT(...)`, because the fixed G2 firmware text font lacks the generic combining-overline glyph
 
 ### G2 controls
 
@@ -423,6 +424,7 @@ Unless the user explicitly changes the product requirements, preserve these beha
 - Answers appear as a batch-wide quick overview followed by complete questions and detailed answers.
 - Answers scroll as one long document; they are not one-question-per-page navigation.
 - Answer viewports do not reserve space for the profile/mode/version header.
+- CS 0447 logical negation is displayed as ASCII `NOT(...)`; do not reintroduce combining overlines unless a future G2 firmware font explicitly supports them.
 - Status views continue to expose black state, upload start, upload finish, and image count.
 - The left click-then-long-press clear gesture and the right-side contextual menu remain available.
 - iOS notification pop-ups remain enabled after successful analysis.
